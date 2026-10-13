@@ -3,6 +3,7 @@ persist.vendor.audio.fluence.voicecall=true
 persist.vendor.audio.spf_restart=true
 ro.audio.asyncdump.support=1
 ro.audio.monitorRotation=1
+ro.audio.spatializer_enabled=true
 
 # Bluetooth
 bluetooth.hardware.power.idle_cur_ma=4
