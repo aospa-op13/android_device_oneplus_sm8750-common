@@ -2,8 +2,15 @@
 ## are from OnePlus 13 (CPH2649_17.0.1.202(EX01)).
 
 # ACDBs
+odm/etc/acdbdata/acdb_cal.acdb
+odm/etc/acdbdata/Audio_Parameter_Version.txt
+odm/etc/acdbdata/FTM/acdb_cal.acdb
+odm/etc/acdbdata/up_ve_enpuv5_ha.eai
+odm/etc/acdbdata/up_ve_enpuv5_hh.eai
 vendor/etc/acdbdata/nn_vad_models/fai__3.0.0_0.0__eai_4.2_enpuv5.pmd
 vendor/etc/acdbdata/nn_vad_models/fai__3.0.0_0.0__eai_4.6_enpuv5.pmd
+vendor/etc/acdbdata/sun_qrd/QRD_acdb_cal.acdb
+vendor/etc/acdbdata/sun_qrd/QRD_workspaceFileXml.qwsp
 
 # ADSP
 vendor/bin/adsprpcd
@@ -68,7 +75,6 @@ vendor/lib64/libarmemlog.so
 vendor/lib64/libaudio_log_utils.so
 vendor/lib64/libaudioplatformconverter.qti.so;DISABLE_DEPS
 vendor/lib64/libaudioserviceexampleimpl.so;DISABLE_DEPS
-vendor/lib64/libagmipcservice.so
 vendor/lib64/libcapiv2svacnnvendor.so
 vendor/lib64/libcapiv2svarnnvendor.so
 vendor/lib64/libcapiv2udk7vendor.so
@@ -95,6 +101,7 @@ vendor/etc/vintf/manifest/bluetooth_hci.xml
 vendor/etc/vintf/manifest/bluetooth_sar.xml
 vendor/etc/vintf/manifest/bt_lmp_event-saidl.xml
 vendor/etc/vintf/manifest/bttpi-saidl.xml
+vendor/etc/vintf/manifest/bluetooth_audio.xml
 vendor/etc/vintf/manifest/manifest_btaudiocoreservices_qti.xml
 vendor/lib64/hw/android.hardware.bluetooth.lmp_event-impl-qti.so
 vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so

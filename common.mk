@@ -33,7 +33,18 @@ PRODUCT_PACKAGES += \
     KeyHandler \
     tri-state-key-calibrate
 
+# ANT+
+PRODUCT_PACKAGES += \
+    com.dsi.ant@1.0.vendor
+
 # Audio
+PRODUCT_PACKAGES += \
+    audio.bluetooth.default \
+    audio.usb.default \
+    libagmipcservice \
+    libaudio_aidl_conversion_common_ndk \
+    qtiaudiohalvendorextn
+
 PRODUCT_PACKAGES += \
     android.hardware.audio.common-V1-ndk.vendor \
     android.hardware.audio.core-V2-ndk.vendor \
@@ -44,7 +55,6 @@ PRODUCT_PACKAGES += \
     android.media.audio.common.types-V3-ndk.vendor \
     android.media.audio.common.types-V4-ndk.vendor \
     libalsautilsv2.vendor \
-    libaudio_aidl_conversion_common_ndk \
     libaudioaidlcommon.vendor \
     libaudioutils_shim \
     libmediautils_vendor.vendor \
