@@ -140,7 +140,8 @@ VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 # QCOM policy first, hardware/oplus attaches attributes to its domains
 TARGET_DEVICE_SEPOLICY_MAKEFILE := hardware/oplus/sepolicy/qti/SEPolicy.mk
 
-# Touch
+# Touch: Battery Saver and game loading modes, and double tap to wake through the Oplus touch HAL
+TARGET_POWERHAL_MODE_EXT := $(COMMON_PATH)/power/power-mode.cpp
 TARGET_POWER_FEATURE_EXT_LIB := //$(COMMON_PATH):libpowerfeature_ext_sm8750
 
 # UFS
