@@ -1,96 +1,80 @@
 /*
- * Copyright (C) 2022 Paranoid Android
- *
+ * SPDX-FileCopyrightText: 2020-2026 The LineageOS Project
  * SPDX-License-Identifier: Apache-2.0
+ *
+ * SM8750 vendor.aospa.power feature extension.
+ * The HBP touch stack has no sysfs tap-to-wake node, so double tap to wake
+ * is toggled through the Oplus touch HAL, like hardware/oplus on LineageOS.
+ * The panel then reports KEY_WAKEUP (scan code 143) for the gesture.
  */
 
 #include <aidl/vendor/aospa/power/BnPowerFeature.h>
 #include <aidl/vendor/oplus/hardware/touch/IOplusTouch.h>
-#include <android-base/file.h>
-#include <android-base/strings.h>
+
+#include <android-base/logging.h>
 #include <android/binder_manager.h>
-#include <unordered_map>
 
-#include <OplusTouchConstants.h>
-
-#define GESTURE_ENABLE_PATH "/proc/touchpanel/double_tap_enable_indep"
+#include <cstdlib>
+#include <string>
 
 using aidl::vendor::oplus::hardware::touch::IOplusTouch;
-using ::android::base::ReadFileToString;
-using ::android::base::Trim;
-using ::android::base::WriteStringToFile;
+
+namespace {
+
+// Node and gesture ids of vendor.oplus.hardware.touch.
+constexpr int kDefaultTpIcId = 0;
+constexpr int kDoubleTapEnableNode = 1;
+constexpr int kDoubleTapIndepNode = 21;
+constexpr int kDoubleTapGesture = 1 << 1;
+
+bool setDoubleTapToWake(bool enabled) {
+    const std::string instance = std::string() + IOplusTouch::descriptor + "/default";
+    std::shared_ptr<IOplusTouch> oplusTouch = IOplusTouch::fromBinder(
+            ndk::SpAIBinder(AServiceManager_waitForService(instance.c_str())));
+    if (!oplusTouch) {
+        LOG(ERROR) << "DT2W: " << instance << " is not available";
+        return false;
+    }
+
+    std::string tmp;
+    int contents = 0;
+    if (oplusTouch->touchReadNodeFile(kDefaultTpIcId, kDoubleTapIndepNode, &tmp).isOk()) {
+        char* end = nullptr;
+        long value = strtol(tmp.c_str(), &end, 16);
+        if (end != tmp.c_str()) {
+            contents = static_cast<int>(value);
+        } else {
+            LOG(WARNING) << "DT2W: unexpected gesture state '" << tmp << "'";
+        }
+    }
+
+    if (enabled) {
+        contents |= kDoubleTapGesture;
+    } else {
+        contents &= ~kDoubleTapGesture;
+    }
+
+    int ret = 0;
+    oplusTouch->touchWriteNodeFile(kDefaultTpIcId, kDoubleTapEnableNode, "1", &ret);
+    oplusTouch->touchWriteNodeFile(kDefaultTpIcId, kDoubleTapIndepNode,
+                                   std::to_string(contents), &ret);
+    LOG(INFO) << "DT2W " << (enabled ? "on" : "off") << ", gestures " << contents;
+    return true;
+}
+
+}  // anonymous namespace
 
 namespace aidl {
 namespace vendor {
 namespace aospa {
 namespace power {
 
-// based on values in touchpanel_common.h
-static const std::unordered_map<Feature, int> GESTURE_MAP = {
-    {Feature::DRAW_V, 1},
-    {Feature::DRAW_INVERSE_V, 2},
-    {Feature::DRAW_O, 6},
-    {Feature::DRAW_M, 12},
-    {Feature::DRAW_W, 13},
-    {Feature::DRAW_ARROW_LEFT, 4},
-    {Feature::DRAW_ARROW_RIGHT, 3},
-    {Feature::ONE_FINGER_SWIPE_UP, 11},
-    {Feature::ONE_FINGER_SWIPE_RIGHT, 8},
-    {Feature::ONE_FINGER_SWIPE_DOWN, 10},
-    {Feature::ONE_FINGER_SWIPE_LEFT, 9},
-    {Feature::TWO_FINGER_SWIPE, 7},
-    {Feature::DRAW_S, 18},
-};
-
-static std::shared_ptr<IOplusTouch> getOplusTouch() {
-    static std::shared_ptr<IOplusTouch> mOplusTouch = nullptr;
-    static bool initialized = false;
-
-    if (!initialized) {
-        const std::string instance = std::string() + IOplusTouch::descriptor + "/default";
-        if (AServiceManager_isDeclared(instance.c_str())) {
-            mOplusTouch = IOplusTouch::fromBinder(ndk::SpAIBinder(
-                    AServiceManager_waitForService(instance.c_str())));
-        }
-        initialized = true;
-    }
-    return mOplusTouch;
-}
-
 bool setDeviceSpecificFeature(Feature feature, bool enabled) {
-    int contents = 0;
-    auto gesture = GESTURE_MAP.find(feature);
-
-    if (gesture == GESTURE_MAP.end()) {
-        // Unsupported gesture
-        return false;
-    }
-
-    auto oplusTouch = getOplusTouch();
-
-    if (std::string tmp; oplusTouch) {
-        oplusTouch->touchReadNodeFile(OplusTouchConstants::DEFAULT_TP_IC_ID,
-                                       OplusTouchConstants::DOUBLE_TAP_INDEP_NODE, &tmp);
-        contents = std::stoi(Trim(tmp), nullptr, 16);
-    } else if (ReadFileToString(GESTURE_ENABLE_PATH, &tmp)) {
-        contents = std::stoi(Trim(tmp), nullptr, 16);
-    }
-
-    if (enabled) {
-        contents |= (1 << gesture->second);
-    } else {
-        contents &= ~(1 << gesture->second);
-    }
-
-    if (oplusTouch) {
-        oplusTouch->touchWriteNodeFileOneWay(OplusTouchConstants::DEFAULT_TP_IC_ID,
-                                              OplusTouchConstants::DOUBLE_TAP_ENABLE_NODE, "1");
-        oplusTouch->touchWriteNodeFileOneWay(OplusTouchConstants::DEFAULT_TP_IC_ID,
-                                              OplusTouchConstants::DOUBLE_TAP_INDEP_NODE,
-                                              std::to_string(contents));
-        return true;
-    } else {
-        return WriteStringToFile(std::to_string(contents), GESTURE_ENABLE_PATH, true);
+    switch (feature) {
+        case Feature::DOUBLE_TAP:
+            return setDoubleTapToWake(enabled);
+        default:
+            return false;
     }
 }
 
