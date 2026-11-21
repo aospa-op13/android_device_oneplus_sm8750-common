@@ -1,5 +1,5 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from OnePlus 13 (CPH2649_17.0.0.102(EX01)).
+## are from OnePlus 13 (CPH2649_17.0.1.202(EX01)).
 
 # ACDBs
 vendor/etc/acdbdata/nn_vad_models/fai__3.0.0_0.0__eai_4.2_enpuv5.pmd
@@ -128,13 +128,6 @@ vendor/lib64/libsdsprpc.so
 
 # Charger
 vendor/etc/charger_fw_fstab.qti
-
-# Configstore
-vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore-service
-vendor/etc/init/vendor.qti.hardware.capabilityconfigstore-service.rc
-vendor/etc/vintf/manifest/vendor.qti.hardware.capabilityconfigstore-service.xml
-vendor/lib64/hw/vendor.qti.hardware.capabilityconfigstore-impl.so
-vendor/lib64/vendor.qti.hardware.capabilityconfigstore-V1-ndk.so
 
 # Connection Security
 vendor/bin/qwesd
@@ -434,7 +427,6 @@ vendor/lib64/libperipheral_client.so
 # QCC
 vendor/bin/qcc-vendor
 vendor/etc/init/init.qccvendor.rc
-vendor/etc/vintf/manifest/vendor.qti.qccvndhal_aidl-service.xml
 vendor/lib64/libqcc_file_agent.so
 vendor/lib64/libqcc_sdk.so
 vendor/lib64/vendor.qti.qccsyshal_aidl-V1-ndk.so;MODULE_SUFFIX=_vendor
@@ -446,11 +438,8 @@ vendor/bin/init.qti.qcv.sh
 vendor/etc/init/init.qti.qcv.rc
 
 # QESDK
-vendor/bin/qesdk-manager
-vendor/etc/init/qesdk-manager.rc
 vendor/etc/seccomp_policy/qesdk.policy
 vendor/etc/seccomp_policy/qesdksec.policy
-vendor/etc/vintf/manifest/qesdk-manager.xml
 vendor/lib64/libqesdk2_0.so
 vendor/lib64/libqesdk_manager.so
 vendor/lib64/libqesdoem_query_sys.so
@@ -559,24 +548,20 @@ vendor/bin/subsystem_ramdump
 vendor/lib64/libsubsystem_control.so
 
 # Sensors
-odm/bin/oplus_sensor_fb
 odm/etc/init/init.oplus.sensor.rc
 odm/lib64/liboplus_service.so
 vendor/bin/hw/vendor.qti.hardware.sensorscalibrate-service
 vendor/bin/init.qcom.sensors.sh
 vendor/bin/qsap_dcfd
-vendor/bin/qsap_sensors
 vendor/bin/sensors.qti
 vendor/bin/sscrpcd
 vendor/etc/init/dcfd.rc
 vendor/etc/init/init.vendor.sensors.rc
-vendor/etc/init/vendor.qsap.sensors.rc
 vendor/etc/init/vendor.qti.hardware.sensorscalibrate-service.rc
 vendor/etc/init/vendor.sensors.qti.rc
 vendor/etc/init/vendor.sensors.sscrpcd.rc
 vendor/etc/permissions/vendor-qti-hardware-sensorscalibrate.xml
 vendor/etc/seccomp_policy/qsap_dcfd.policy
-vendor/etc/seccomp_policy/qsap_sensors.policy
 vendor/etc/vintf/manifest/vendor.qti.hardware.sensorscalibrate.xml
 vendor/lib64/libDcfHalFramework.so
 vendor/lib64/libDcfHalLogger.so
