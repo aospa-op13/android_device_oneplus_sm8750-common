@@ -38,7 +38,7 @@ def lib_fixup_compat_suffix(lib: str, *args, **kwargs):
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
-        'vendor.oplus.hardware.subsys_radio-V1-ndk',
+        'vendor.oplus.hardware.subsys_radio-V2-ndk',
     ): lib_fixup_compat_suffix,
     (
         'com.qualcomm.qti.dpm.api@1.0',
@@ -84,8 +84,6 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'/\* (Huo\.Chen@SYSTEM\.RF, 2024/09/06, Add for ICC) \*/', r'# \1'),
     'product/etc/sysconfig/com.android.hotwordenrollment.common.util.xml': blob_fixup()
         .regex_replace('/my_product', '/product'),
-    'system_ext/bin/horae': blob_fixup()
-        .replace_needed('libprotobuf-cpp-lite.so', 'libprotobuf-cpp-lite-21.7.so'),
     (
         'vendor/etc/seccomp_policy/syshealthmon.policy'
     ): blob_fixup()
