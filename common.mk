@@ -223,7 +223,6 @@ TARGET_COMMON_QTI_COMPONENTS := \
 PRODUCT_PACKAGES += \
     AOSPAOnePlusSM8750Frameworks \
     AOSPAOnePlusSM8750SystemUI \
-    OnePlusSM8750CarrierConfig \
     OnePlusSM8750Frameworks \
     OnePlusSM8750Settings \
     OnePlusSM8750SettingsProvider \
