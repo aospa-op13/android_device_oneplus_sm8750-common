@@ -94,6 +94,11 @@ blob_fixups: blob_fixups_user_type = {
     'odm/lib64/vendor.oplus.hardware.subsys_radio-V2-ndk_odm.so': blob_fixup().fix_soname(),
     'odm/etc/init/init.network.rc': blob_fixup()
         .regex_replace(r'/\* (Huo\.Chen@SYSTEM\.RF, 2024/09/06, Add for ICC) \*/', r'# \1'),
+    'odm/etc/izat.conf': blob_fixup()
+        .regex_replace(
+            r'(PROCESS_NAME=(lowi-server|xtra-daemon)\n(.+\n)*?PROCESS_STATE=)ENABLED',
+            r'\1DISABLED',
+        ),
     'product/etc/sysconfig/com.android.hotwordenrollment.common.util.xml': blob_fixup()
         .regex_replace('/my_product', '/product'),
     (
