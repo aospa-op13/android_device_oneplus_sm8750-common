@@ -137,7 +137,8 @@ BOOT_SECURITY_PATCH := 2026-11-01
 VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 
 # SEPolicy
-include hardware/oplus/sepolicy/qti/SEPolicy.mk
+# QCOM policy first, hardware/oplus attaches attributes to its domains
+TARGET_DEVICE_SEPOLICY_MAKEFILE := hardware/oplus/sepolicy/qti/SEPolicy.mk
 
 # Touch
 TARGET_POWER_FEATURE_EXT_LIB := //$(COMMON_PATH):libpowerfeature_ext_sm8750
