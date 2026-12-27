@@ -120,13 +120,43 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libqti-perfd.so',
     ): blob_fixup()
         .replace_needed('vendor.qti.hardware.display.config-V5-ndk.so', 'vendor.qti.hardware.display.config-V12-ndk.so'),
+    'vendor/lib64/hw/libaudiocorehal.qti.so': blob_fixup()
+        .replace_needed('android.hardware.audio.core.sounddose-V1-ndk.so', 'android.hardware.audio.core.sounddose-V2-ndk_oneplus13.so')
+        .replace_needed('libaudio_aidl_conversion_common_ndk.so', 'libaudio_aidl_conversion_common_ndk_oneplus13.so'),
+    'vendor/lib64/android.hardware.bluetooth.audio-impl_oneplus13.so': blob_fixup()
+        .replace_needed('libbluetooth_audio_session_aidl.so', 'libbluetooth_audio_session_aidl_oneplus13.so'),
     'vendor/lib64/libaudioserviceexampleimpl.so': blob_fixup()
         .add_needed('libaudioutils_shim.so')
         .add_needed('libbluetooth_audio_session_aidl_shim.so')
         .binary_regex_replace(
             b'BluetoothAudioSession14GetAudioConfigEv',
             b'BluetoothAudioSession14GetAudioConfV4Ev',
-        ),
+        )
+        .replace_needed('android.hardware.audio.core.sounddose-V2-ndk.so', 'android.hardware.audio.core.sounddose-V2-ndk_oneplus13.so')
+        .replace_needed('android.hardware.bluetooth.audio-impl.so', 'android.hardware.bluetooth.audio-impl_oneplus13.so')
+        .replace_needed('libaudio_aidl_conversion_common_ndk.so', 'libaudio_aidl_conversion_common_ndk_oneplus13.so')
+        .replace_needed('libbluetooth_audio_session_aidl.so', 'libbluetooth_audio_session_aidl_oneplus13.so'),
+    (
+        'vendor/lib64/soundfx/libaudiopreprocessing.so',
+        'vendor/lib64/soundfx/libbundleaidl.so',
+        'vendor/lib64/soundfx/libbundlewrapper.so',
+        'vendor/lib64/soundfx/libdownmix.so',
+        'vendor/lib64/soundfx/libdownmixaidl.so',
+        'vendor/lib64/soundfx/libdynamicsprocessingaidl.so',
+        'vendor/lib64/soundfx/libdynproc.so',
+        'vendor/lib64/soundfx/libeffectproxy.so',
+        'vendor/lib64/soundfx/libldnhncr.so',
+        'vendor/lib64/soundfx/libloudnessenhanceraidl.so',
+        'vendor/lib64/soundfx/libqcompostprocbundle.so',
+        'vendor/lib64/soundfx/libqcomvisualizer.so',
+        'vendor/lib64/soundfx/libqcomvoiceprocessing.so',
+        'vendor/lib64/soundfx/libquasar.so',
+        'vendor/lib64/soundfx/libreverbwrapper.so',
+        'vendor/lib64/soundfx/libvisualizer.so',
+        'vendor/lib64/soundfx/libvisualizeraidl.so',
+        'vendor/lib64/soundfx/libvolumelistener.so',
+    ): blob_fixup()
+        .replace_needed('libaudio_aidl_conversion_common_ndk.so', 'libaudio_aidl_conversion_common_ndk_oneplus13.so'),
     (
         'vendor/lib64/libhwcsensor.so',
         'vendor/lib64/libsdmclient.so',

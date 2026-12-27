@@ -52,7 +52,6 @@ PRODUCT_PACKAGES += \
     android.media.audio.common.types-V3-ndk.vendor \
     android.media.audio.common.types-V4-ndk.vendor \
     libalsautilsv2.vendor \
-    libaudio_aidl_conversion_common_ndk \
     libaudioaidlcommon.vendor \
     libaudioutils_shim \
     libmediautils_vendor.vendor \
@@ -66,7 +65,6 @@ TARGET_BOARD_PLATFORM := sun
 
 # Bluetooth
 PRODUCT_PACKAGES += \
-    android.hardware.bluetooth.audio-impl \
     android.hardware.bluetooth.audio-V3-ndk.vendor \
     libbluetooth_audio_session_aidl_shim \
     vendor.qti.hardware.bluetooth.audio-V1-ndk.vendor
